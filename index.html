@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7a9c4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pink Planner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Pink Life Planner</title>
+<style>
+:root{--pink:#e98eae;--pink2:#f8dce7;--rose:#b94f78;--bg:#fff8fb;--card:#fff;--ink:#45343c;--muted:#927d86;--line:#f2e4ea;--green:#6eaa8b;--shadow:0 8px 24px #b94f7810}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:92px}
+header{padding:calc(env(safe-area-inset-top) + 18px) 20px 18px;background:linear-gradient(135deg,#f9dce7,#f8b8cf);border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:12px;color:#89546a}.brand{font-weight:800;font-size:23px;margin:4px 0}.date{font-size:13px;color:#80586a}
+.avatar{width:43px;height:43px;border-radius:15px;background:#fff9;display:grid;place-items:center;font-size:22px}
+main{padding:18px 16px;max-width:760px;margin:auto}.page-title{font-size:22px;font-weight:800;margin:6px 2px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#fff,#fff0f5);}.hero h2{margin:0 0 5px;font-size:18px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px;border-radius:17px;background:#fff;border:1px solid var(--line)}.stat b{display:block;font-size:20px;margin-top:5px}.stat small{color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick button{border:0;background:#fff;border-radius:16px;padding:12px 4px;color:var(--ink);box-shadow:var(--shadow);font-size:11px}.quick span{display:block;font-size:22px;margin-bottom:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 7px calc(env(safe-area-inset-bottom) + 8px);display:flex;justify-content:space-around;z-index:5}
+nav button{border:0;background:none;color:#9c8790;font-size:10px;padding:5px 7px;min-width:48px}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--rose);font-weight:800}
+button,.btn{cursor:pointer} .primary{background:var(--pink);color:white;border:0;border-radius:13px;padding:11px 15px;font-weight:700}.soft{background:#fff0f5;color:var(--rose);border:1px solid #f5d5e1;border-radius:12px;padding:9px 12px;font-weight:650}.danger{background:#fff0f0;color:#bd5555;border:0;border-radius:10px;padding:8px 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;margin:5px 0 11px;outline:none}textarea{min-height:90px;resize:vertical}label{font-size:12px;color:var(--muted);font-weight:650}
+form{margin-top:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.progress{height:9px;background:#f7e8ee;border-radius:9px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--pink);border-radius:9px}
+.pill{font-size:11px;padding:5px 9px;border-radius:20px;background:#fff0f5;color:var(--rose)}.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+.water-cup{font-size:42px;text-align:center;padding:10px}.water-actions{display:flex;gap:8px;justify-content:center}.water-actions button{flex:1}
+.check{width:19px;height:19px;accent-color:var(--pink)}.right{text-align:right}.hidden{display:none!important}
+.modalback{position:fixed;inset:0;background:#36202b66;z-index:10;display:none;align-items:flex-end}.modalback.show{display:flex}.modal{background:var(--bg);width:100%;border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 22px);max-height:88vh;overflow:auto}
+footer{text-align:center;color:#b39da6;font-size:11px;padding:12px}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="eyebrow">RUANG KECIL UNTUK HIDUP YANG LEBIH TERATUR</div><div class="brand">Pink Life Planner 🌷</div><div class="date" id="today"></div></div><div class="avatar">🎀</div></div></header>
+<main id="app"></main>
+<nav id="nav">
+<button data-page="home" class="active"><span>⌂</span>Beranda</button>
+<button data-page="habit"><span>🌱</span>Habit</button>
+<button data-page="todo"><span>☑️</span>Tugas</button>
+<button data-page="money"><span>💗</span>Uang</button>
+<button data-page="more"><span>✿</span>Lainnya</button>
+</nav>
+<div class="modalback" id="modal"><div class="modal"><div class="row"><b id="modalTitle">Tambah data</b><button class="soft" onclick="closeModal()">Tutup ✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const $=s=>document.querySelector(s), money=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const today=()=>new Date().toISOString().slice(0,10);
+const dateLabel=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+$('#today').textContent=dateLabel;
+const defaults={habits:[],todos:[],transactions:[],debts:[],goals:[],investments:[],diary:[],water:{date:today(),count:0}};
+let db;try{db=JSON.parse(localStorage.getItem('pinkPlannerData'))||structuredClone(defaults)}catch(e){db=structuredClone(defaults)}
+function save(){localStorage.setItem('pinkPlannerData',JSON.stringify(db))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let page='home';
+function nav(p){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.page));
+function addBtn(label,fn){return `<button class="primary" onclick="${fn}">${label}</button>`}
+function empty(msg){return `<div class="empty">🌸<br>${msg}</div>`}
+function openModal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modal').classList.add('show')}
+function closeModal(){$('#modal').classList.remove('show')}
+function field(label,name,type='text',extra=''){return `<label>${label}</label><input name="${name}" type="${type}" ${extra} required>`}
+function selectField(label,name,opts){return `<label>${label}</label><select name="${name}">${opts.map(x=>`<option>${x}</option>`).join('')}</select>`}
+function submitForm(id,arr,mapper){const f=$('#'+id);const obj=mapper(Object.fromEntries(new FormData(f)));arr.unshift({id:Date.now(),...obj});save();closeModal();render()}
+function remove(arr,id){if(confirm('Hapus catatan ini?')){const i=arr.findIndex(x=>x.id===id);if(i>-1)arr.splice(i,1);save();render()}}
+function home(){
+let income=db.transactions.filter(x=>x.kind==='Pemasukan').reduce((a,x)=>a+ +x.amount,0),expense=db.transactions.filter(x=>x.kind==='Pengeluaran').reduce((a,x)=>a+ +x.amount,0);
+let openDebt=db.debts.reduce((a,x)=>a+Math.max(0,+x.total-(+x.paid||0)),0);
+let saved=db.goals.reduce((a,x)=>a+(+x.saved||0),0);
+return `<div class="page-title">Beranda ✨</div><div class="card hero"><h2>Halo, semangat hari ini! 💕</h2><div class="muted">Sedikit demi sedikit, semua tujuanmu bisa tercapai.</div><div class="progress"><i style="width:${Math.min(100,db.todos.filter(x=>x.done).length/Math.max(1,db.todos.length)*100)}%"></i></div><small class="muted">${db.todos.filter(x=>x.done).length} dari ${db.todos.length} tugas selesai</small></div>
+<div class="stats"><div class="stat"><small>💰 Saldo tercatat</small><b>${money(income-expense)}</b></div><div class="stat"><small>🎀 Total tabungan</small><b>${money(saved)}</b></div><div class="stat"><small>🧾 Sisa hutang</small><b>${money(openDebt)}</b></div><div class="stat"><small>💧 Air hari ini</small><b>${db.water.count} gelas</b></div></div>
+<div class="page-title" style="font-size:17px;margin-top:20px">Akses cepat</div><div class="quick"><button onclick="nav('habit')"><span>🌱</span>Habit</button><button onclick="nav('todo')"><span>📝</span>Tugas</button><button onclick="nav('money')"><span>💸</span>Keuangan</button><button onclick="nav('water')"><span>💧</span>Air</button></div>
+<div class="page-title" style="font-size:17px;margin-top:20px">Yang perlu diperhatikan</div><div class="card">${db.todos.filter(x=>!x.done).slice(0,4).map(x=>`<div class="item"><strong>${esc(x.title)}</strong><small>${esc(x.due||'Tanpa tenggat')}</small></div>`).join('')||empty('Belum ada tugas. Nikmati harimu!')}</div>`;
+}
+function listPage(key,title,desc,fields,mapper,extra=''){return `<div class="row"><div><div class="page-title">${title}</div><div class="muted">${desc}</div></div>${addBtn('+ Tambah',`form${key}()`)}</div>${extra}<div class="card">${db[key].map(x=>`<div class="item row"><div style="min-width:0;flex:1"><strong>${esc(x.title||x.name||x.note)}</strong><small>${esc(x.sub||x.date||x.due||'')}</small></div><button class="danger" onclick="remove(db.${key},${x.id})">Hapus</button></div>`).join('')||empty('Belum ada catatan. Tekan Tambah untuk memulai.')}</div>`}
+function habit(){return `<div class="row"><div><div class="page-title">Habit Tracker 🌱</div><div class="muted">Bangun kebiasaan baik setiap hari.</div></div>${addBtn('+ Habit','formHabit()')}</div><div class="card">${db.habits.map(h=>`<div class="item row"><div><strong>${esc(h.title)}</strong><small>${h.done?'Sudah dilakukan hari ini':'Target: '+esc(h.target||'Setiap hari')}</small></div><input class="check" type="checkbox" ${h.done?'checked':''} onchange="toggleHabit(${h.id},this.checked)"></div>`).join('')||empty('Mulai dari satu kebiasaan kecil hari ini.')}</div>`}
+function todo(){return `<div class="row"><div><div class="page-title">To Do List ☑️</div><div class="muted">Atur tugas dan selesaikan satu per satu.</div></div>${addBtn('+ Tugas','formTodo()')}</div><div class="card">${db.todos.map(t=>`<div class="item row"><div style="display:flex;gap:10px;align-items:center;min-width:0"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTodo(${t.id},this.checked)"><div><strong style="${t.done?'text-decoration:line-through;color:#aa9aa1':''}">${esc(t.title)}</strong><small>${esc(t.due||'Tanpa tenggat')} · ${esc(t.priority||'Biasa')}</small></div></div><button class="danger" onclick="remove(db.todos,${t.id})">Hapus</button></div>`).join('')||empty('Belum ada tugas yang dicatat.')}</div>`}
+function moneyPage(){let inc=db.transactions.filter(x=>x.kind==='Pemasukan').reduce((a,x)=>a+ +x.amount,0),out=db.transactions.filter(x=>x.kind==='Pengeluaran').reduce((a,x)=>a+ +x.amount,0);return `<div class="page-title">Keuangan 💗</div><div class="stats"><div class="stat"><small>Pemasukan</small><b style="color:#4e9b73">${money(inc)}</b></div><div class="stat"><small>Pengeluaran</small><b style="color:#c76c8e">${money(out)}</b></div></div><div class="row" style="margin:16px 0">${addBtn('+ Transaksi','formTransaction()')}<button class="soft" onclick="nav('debt')">Hutang & cicilan →</button></div><div class="card">${db.transactions.map(t=>`<div class="item row"><div><strong>${esc(t.title)}</strong><small>${esc(t.date)} · ${esc(t.kind)}</small></div><div class="right"><b>${money(t.amount)}</b><br><button class="danger" onclick="remove(db.transactions,${t.id})">Hapus</button></div></div>`).join('')||empty('Catat pemasukan dan pengeluaran pertamamu.')}</div>`}
+function debt(){return listPage('debts','Hutang & Cicilan 🧾','Pantau pinjaman, piutang, dan sisa pembayaran.',null,null,`<div class="card"><p class="muted">Sisa seluruh hutang/cicilan</p><h2>${money(db.debts.reduce((a,x)=>a+Math.max(0,+x.total-(+x.paid||0)),0))}</h2></div>`).replace('formdebts()','formDebt()').replace('x.title||x.name||x.note','x.name').replace("x.sub||x.date||x.due||''","('Total '+money(x.total)+' · Terbayar '+money(x.paid)+' · Jatuh tempo '+(x.due||'-'))")}
+function goals(){return `<div class="row"><div><div class="page-title">Tabungan 🎀</div><div class="muted">Buat target dan pantau progresnya.</div></div>${addBtn('+ Target','formGoal()')}</div>${db.goals.map(g=>`<div class="card"><div class="row"><b>${esc(g.name)}</b><span class="pill">${Math.min(100,Math.round(g.saved/g.target*100)||0)}%</span></div><div class="progress"><i style="width:${Math.min(100,g.saved/g.target*100||0)}%"></i></div><div class="row muted"><span>${money(g.saved)} terkumpul</span><span>Target ${money(g.target)}</span></div><button class="soft" style="margin-top:10px" onclick="addSaving(${g.id})">+ Tambah tabungan</button> <button class="danger" onclick="remove(db.goals,${g.id})">Hapus</button></div>`).join('')||`<div class="card">${empty('Belum ada target tabungan.')}</div>`}`}
+function investments(){return listPage('investments','Investasi 📈','Catat aset dan nilai investasimu. Nilai diisi manual.',null,null).replace('forminvestments()','formInvestment()')}
+function diary(){return `<div class="row"><div><div class="page-title">Diary 🌷</div><div class="muted">Tempat menyimpan cerita dan perasaanmu.</div></div>${addBtn('+ Tulis','formDiary()')}</div>${db.diary.map(d=>`<div class="card"><div class="row"><b>${esc(d.title)}</b><span class="pill">${esc(d.mood)}</span></div><small class="muted">${esc(d.date)}</small><p style="white-space:pre-wrap;line-height:1.5">${esc(d.note)}</p><button class="danger" onclick="remove(db.diary,${d.id})">Hapus</button></div>`).join('')||`<div class="card">${empty('Belum ada cerita. Mulai menulis hari ini.')}</div>`}`}
+function water(){if(db.water.date!==today())db.water={date:today(),count:0};return `<div class="page-title">Tracker Air Putih 💧</div><div class="card"><div class="water-cup">🥤</div><div style="text-align:center"><h2>${db.water.count} gelas</h2><p class="muted">Target harian: 8 gelas (bisa disesuaikan nanti)</p></div><div class="progress"><i style="width:${Math.min(100,db.water.count/8*100)}%"></i></div><div class="water-actions"><button class="soft" onclick="waterChange(-1)">− Kurangi</button><button class="primary" onclick="waterChange(1)">+ Tambah 1 gelas</button></div></div>`}
+function more(){return `<div class="page-title">Semua fitur ✿</div><div class="card">${[['debt','🧾','Hutang & Cicilan'],['goals','🎀','Tabungan'],['investments','📈','Investasi'],['water','💧','Air Putih'],['diary','📔','Diary']].map(a=>`<div class="item row" onclick="nav('${a[0]}')" style="cursor:pointer"><strong>${a[1]}　${a[2]}</strong><span>›</span></div>`).join('')}</div><div class="card"><b>Data & privasi</b><p class="muted">Data disimpan di penyimpanan browser pada perangkat ini. Ekspor cadangan secara berkala agar catatanmu aman.</p><button class="soft" onclick="exportData()">Unduh cadangan data</button> <button class="soft" onclick="document.getElementById('importFile').click()">Pulihkan cadangan</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>`}
+function toggleHabit(id,v){let x=db.habits.find(x=>x.id===id);x.done=v;save();render()}function toggleTodo(id,v){let x=db.todos.find(x=>x.id===id);x.done=v;save();render()}function waterChange(n){db.water.count=Math.max(0,db.water.count+n);save();render()}
+function formHabit(){openModal('Tambah habit',`<form id="f" onsubmit="event.preventDefault();submitForm('f',db.habits,v=>({title:v.title,target:v.target,done:false}))">${field('Nama kebiasaan','title')}${field('Target','target')}<button class="primary">Simpan habit</button></form>`)}
+function formTodo(){openModal('Tambah tugas',`<form id="f" onsubmit="event.preventDefault();submitForm('f',db.todos,v=>({title:v.title,due:v.due,priority:v.priority,done:false}))">${field('Nama tugas','title')}${field('Tenggat','due','date')}${selectField('Prioritas','priority',['Biasa','Penting','Mendesak'])}<button class="primary">Simpan tugas</button></form>`)}
+function formTransaction(){openModal('Tambah transaksi',`<form id="f" onsubmit="event.preventDefault();submitForm('f',db.transactions,v=>({title:v.title,amount:+v.amount,kind:v.kind,date:v.date}))">${field('Keterangan','title')}${field('Nominal (Rp)','amount','number','min="0" step="1"')}${selectField('Jenis','kind',['Pemasukan','Pengeluaran'])}${field('Tanggal','date','date',`value="${today()}"`)}<button class="primary">Simpan transaksi</button></form>`)}
+function formDebt(){openModal('Tambah hutang / cicilan',`<form id="f" onsubmit="event.preventDefault();submitForm('f',db.debts,v=>({name:v.name,total:+v.total,paid:+v.paid,due:v.due}))">${field('Nama hutang / cicilan','name')}${field('Total (Rp)','total','number','min="0"')}${field('Sudah dibayar (Rp)','paid','number','min="0"')}${field('Jatuh tempo','due','date')}<button class="primary">Simpan</button></form>`)}
+function formGoal(){openModal('Buat target tabungan',`<form id="f" onsubmit="event.preventDefault();submitForm('f',db.goals,v=>({name:v.name,target:+v.target,saved:+v.saved||0}))">${field('Nama target','name')}${field('Target (Rp)','target','number','min="1"')}${field('Tabungan awal (Rp)','saved','number','min="0"')}<button class="primary">Simpan target</button></form>`)}
+function addSaving(id){let g=db.goals.find(x=>x.id===id),n=prompt('Berapa nominal yang ingin ditambahkan? (Rp)');if(n!==null&&Number(n)>0){g.saved+=Number(n);save();render()}}
+function formInvestment(){openModal('Catat investasi',`<form id="f" onsubmit="event.preventDefault();submitForm('f',db.investments,v=>({title:v.title,amount:+v.amount,kind:v.kind,date:v.date,sub:v.kind+' · '+money(v.amount)}))">${field('Nama aset / produk','title')}${selectField('Jenis','kind',['Reksadana','Saham','Emas','Deposito','Obligasi','Lainnya'])}${field('Nilai saat ini (Rp)','amount','number','min="0"')}${field('Tanggal catatan','date','date',`value="${today()}"`)}<button class="primary">Simpan investasi</button></form>`)}
+function formDiary(){openModal('Tulis diary',`<form id="f" onsubmit="event.preventDefault();submitForm('f',db.diary,v=>({title:v.title,mood:v.mood,date:v.date,note:v.note}))">${field('Judul','title')}${selectField('Perasaan hari ini','mood',['😊 Bahagia','🥰 Bersyukur','😌 Tenang','😔 Sedih','😫 Lelah','😡 Kesal'])}${field('Tanggal','date','date',`value="${today()}"`)}<label>Ceritamu</label><textarea name="note" required></textarea><button class="primary">Simpan diary</button></form>`)}
+function exportData(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pink-planner-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!confirm('Pulihkan data? Data saat ini akan diganti.'))return;db={...structuredClone(defaults),...x};save();render();alert('Data berhasil dipulihkan.')}catch{alert('File cadangan tidak valid.')}};r.readAsText(f)}
+function render(){let views={home,habit,todo,money:moneyPage,more,debt,goals,investments,diary,water};$('#app').innerHTML=(views[page]||home)()+`<footer>Pink Life Planner · Catatanmu, kendalimu 💗</footer>`}
+render();
+if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

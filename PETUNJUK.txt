@@ -1,0 +1,13 @@
+PINK LIFE PLANNER — Panduan instalasi iPhone
+
+1. Ekstrak ZIP ini.
+2. Unggah folder pink_life_planner ke hosting web statis ber-HTTPS (misalnya GitHub Pages, Netlify, atau hosting milikmu).
+3. Buka alamat HTTPS aplikasi di Safari pada iPhone.
+4. Tekan tombol Bagikan (ikon kotak dengan panah ke atas).
+5. Pilih "Tambahkan ke Layar Utama" / "Add to Home Screen", lalu tekan Tambahkan.
+
+Catatan:
+- PWA iPhone perlu diakses melalui alamat HTTPS untuk pemasangan dan service worker/offline.
+- Catatan disimpan di penyimpanan browser/perangkat ini. Jangan hapus data Safari jika belum mengekspor cadangan.
+- Gunakan tombol "Unduh cadangan data" di menu Lainnya untuk membuat backup JSON.
+- Aplikasi ini adalah pengelola catatan pribadi, bukan aplikasi bank/broker; data investasi dan saldo dicatat manual.
